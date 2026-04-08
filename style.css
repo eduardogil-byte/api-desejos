@@ -1,0 +1,132 @@
+/* --- RESET BÁSICO --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f7f6;
+  color: #333;
+  /* Centraliza o conteúdo e não deixa ficar muito largo numa tela gigante */
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 20px;
+}
+
+/* --- ESTILOS DO FORMULÁRIO --- */
+#formDesejos {
+  background-color: #ffffff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column; /* Coloca os itens um embaixo do outro */
+  gap: 10px; /* Espaço entre os campos */
+}
+
+label {
+  font-weight: 600;
+  color: #34495e;
+  margin-top: 5px;
+}
+
+input[type="text"],
+textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  font-size: 16px;
+  font-family: inherit; /* Usa a mesma fonte do body no textarea */
+  transition: border-color 0.3s ease;
+  resize: vertical; /* Permite aumentar o textarea só para baixo */
+}
+
+input[type="text"]:focus,
+textarea:focus {
+  outline: none;
+  border-color: #3498db; /* Borda azul ao clicar no campo */
+}
+
+/* Botão de Salvar */
+button[type="submit"] {
+  background-color: #27ae60;
+  color: white;
+  border: none;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.3s ease;
+}
+
+button[type="submit"]:hover {
+  background-color: #219150;
+}
+
+/* --- ESTILOS DA LISTA DE DESEJOS --- */
+#listaDesejos {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px; /* Espaço entre os cartões de desejos */
+}
+
+/* Estilo para as "caixinhas" criadas pelo JavaScript */
+#listaDesejos > div {
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  border-left: 5px solid #3498db; /* Uma faixa azul na lateral para dar charme */
+}
+
+#listaDesejos h3 {
+  color: #2c3e50;
+  margin-bottom: 8px;
+  font-size: 20px;
+}
+
+#listaDesejos p {
+  color: #555;
+  margin-bottom: 15px;
+  line-height: 1.5;
+}
+
+/* Botões criados pelo JavaScript (Editar e Excluir) */
+#listaDesejos button {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  margin-right: 10px;
+  transition: opacity 0.2s ease;
+}
+
+#listaDesejos button:hover {
+  opacity: 0.8;
+}
+
+/* Identifica e pinta o primeiro botão (Editar) de amarelo */
+#listaDesejos button:first-of-type {
+  background-color: #f39c12;
+  color: white;
+}
+
+/* Identifica e pinta o último botão (Excluir) de vermelho */
+#listaDesejos button:last-of-type {
+  background-color: #e74c3c;
+  color: white;
+}
