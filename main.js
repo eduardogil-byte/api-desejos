@@ -13,7 +13,7 @@ document
       return;
     }
     try {
-      const resposta = await fetch("http://localhost:3000/salvar", {
+      const resposta = await fetch("https://api-desejos.onrender.com/salvar", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -43,7 +43,7 @@ async function carregarDesejos() {
   divLista.innerHTML = "Carregando...";
 
   try {
-    const resposta = await fetch("http://localhost:3000");
+    const resposta = await fetch("https://api-desejos.onrender.com");
     const dados = await resposta.json();
 
     divLista.innerHTML = "";
@@ -91,9 +91,12 @@ async function deletarDesejo(id) {
   }
 
   try {
-    const resposta = await fetch(`http://localhost:3000/deletar/${id}`, {
-      method: "DELETE",
-    });
+    const resposta = await fetch(
+      `https://api-desejos.onrender.com/deletar/${id}`,
+      {
+        method: "DELETE",
+      }
+    );
 
     if (resposta.ok) {
       alert("Desejo excluido com sucesso");
@@ -122,7 +125,7 @@ async function editarDesejo(id) {
 
   idEditando = id;
   try {
-    const resposta = await fetch("http://localhost:3000/atualizar", {
+    const resposta = await fetch("https://api-desejos.onrender.com/atualizar", {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
